@@ -15,7 +15,7 @@
   <header class="masthead">
     <div class="wrap nav-row">
       <a class="wordmark" href="#main"><img src="assets/favicon.svg" width="29" height="29" alt="">RayPeelDepth</a>
-      <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#experiments">Results</a></nav>
+      <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#experiments">Results</a><a href="#bibtex">Citation</a></nav>
     </div>
   </header>
   <main id="main">
@@ -111,6 +111,12 @@
       <div class="ablation two-column">
         <div><h3>What each component contributes</h3><p>Residual accumulation eliminates observed order violations in the cumulative ablation. Transmission reasoning yields the largest improvement in layer count. Feature peeling reduces errors further, including depth updates in stop regions.</p></div>
         <figure class="figure-card"><a href="assets/ablation.png"><img src="assets/ablation.png" width="1300" height="755" loading="lazy" alt="Cumulative module ablation across layer-existence and ray-traversal metrics."></a></figure>
+      </div>
+    </section>
+    <section id="bibtex" class="tinted" aria-labelledby="citation-heading">
+      <div class="wrap section">
+        <h2 id="citation-heading">Citation</h2>
+        <pre hidden><code id="citation"></code></pre>
       </div>
     </section>
   </main>
