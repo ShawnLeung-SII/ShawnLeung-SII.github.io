@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RayPeelDepth estimates a finite, ordered sequence of transparent surface depths along each camera ray.">
+  <meta name="theme-color" content="#101b2b">
+  <title>RayPeelDepth · Transparent Multi-Layer Depth</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="wordmark" href="#main"><img src="assets/favicon.svg" width="29" height="29" alt="">RayPeelDepth</a>
+      <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#experiments">Results</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Transparent multi-layer depth estimation</p>
+          <h1>RayPeelDepth</h1>
+          <p class="title-extension">Ray-wise Surface Peeling for Transparent Multi-Layer Depth Estimation</p>
+          <p class="lede">A single RGB image yields an ordered sequence of visible surfaces along each camera ray, from transparent interfaces to the background beyond.</p>
+          <ul class="authors" aria-label="Authors">
+            <li>Xiujian Liang<sup>1,2,*</sup></li>
+            <li>Zheng Huang<sup>3,2,*</sup></li>
+            <li>Zehao Du<sup>3</sup></li>
+            <li>Jianhua Sun<sup>3,2,†</sup></li>
+          </ul>
+          <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+          <div class="actions">
+            <button type="button" class="button primary" data-coming-soon="arXiv">arXiv</button>
+            <button type="button" class="button secondary" data-coming-soon="Code">Code</button>
+            <span class="sr-only" role="status" id="release-status"></span>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/teaser.png" width="1500" height="1114" alt="Camera ray passing through two transparent surfaces before stopping at the background, with a comparison to fixed multi-layer prediction.">
+          <figcaption>Transmission controls where each ray continues. Depth advances by a positive residual at each active step.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="scoreband" aria-label="Key benchmark results">
+      <div class="wrap scores">
+        <div><strong>+5.93 <small>pts</small></strong><span>Real All-Q vs. SeeGroup</span></div>
+        <div><strong>92.84<small>%</small></strong><span>Synthetic layer-count accuracy</span></div>
+        <div><strong>0</strong><span>Observed synthetic order violations</span></div>
+      </div>
+    </section>
+
+    <section id="overview" class="wrap section two-column">
+      <div><p class="kicker">Overview</p><h2>Estimating depth through transparent surfaces</h2></div>
+      <div class="body-copy">
+        <p>A camera ray passing through glass can encounter the front surface, the rear surface, and the scene behind it. Neighboring pixels can see a different number of surfaces. Ray-wise Surface Peeling represents each pixel as a finite, near-to-far sequence with a learned continuation decision at each step.</p>
+        <p>RayPeelDepth combines cumulative transmission masks, positive depth increments, and mask-guided feature updates in a shared recurrent block. The continuation state determines which predicted surfaces are retained at inference.</p>
+      </div>
+    </section>
+
+    <section id="method" class="tinted">
+      <div class="wrap section">
+        <p class="kicker">Method</p>
+        <h2>A shared block peels surfaces in depth order</h2>
+        <p class="section-intro">A visual encoder extracts features from RGB. Each peeling step updates the active-ray mask, accumulated depth, and features for the next step.</p>
+        <figure class="figure-card">
+          <a href="assets/pipeline.png"><img src="assets/pipeline.png" width="1900" height="892" loading="lazy" alt="RayPeelDepth architecture with visual features and shared recurrent updates to masks, depth maps, and features."></a>
+          <figcaption>RayPeelDepth architecture. Blue arrows show training-only mask guidance.</figcaption>
+        </figure>
+        <div class="modules">
+          <article><h3>Transmission mask reasoning</h3><p>Multiply the previous active mask by the current continuation gate. The cumulative mask can only decrease along a ray.</p><div class="equation" aria-label="M k equals M k minus one times G k">M<sub>k</sub> = M<sub>k−1</sub> G<sub>k</sub></div></article>
+          <article><h3>Residual depth accumulation</h3><p>Add a nonnegative, mask-weighted depth increment. Accumulated depth stays ordered from near to far.</p><div class="equation" aria-label="D k equals D k minus one plus M k times delta k">D<sub>k</sub> = D<sub>k−1</sub> + M<sub>k</sub> Δ<sub>k</sub></div></article>
+          <article><h3>Mask-guided feature peeling</h3><p>Gate feature updates with the continuation state. During training, feature guidance gradually shifts from target masks to predicted masks.</p></article>
+        </div>
+        <p class="method-note">The reported model uses four shared peeling steps. At inference, it emits layers whose cumulative active mask exceeds 0.01.</p>
+      </div>
+    </section>
+
+    <section id="experiments" class="wrap section">
+      <p class="kicker">Experiments</p>
+      <h2>Real and synthetic benchmarks</h2>
+      <p class="section-intro">Training uses dense supervision from LayeredDepth-Syn. Evaluation covers synthetic layer geometry and zero-shot transfer to captured LayeredDepth scenes.</p>
+      <div class="benchmarks" data-benchmarks>
+        <div class="switcher" aria-label="Benchmarks">
+          <a id="tab-real" href="#real-result">Real scenes</a><a id="tab-syn" href="#synthetic-result">Synthetic scenes</a>
+        </div>
+        <section id="real-result" class="result">
+          <h3>LayeredDepth</h3>
+          <figure class="figure-card"><a href="assets/real.png"><img src="assets/real.png" width="1900" height="631" loading="lazy" alt="Captured RGB scenes and visual comparisons of the predicted depths at different layers."></a><figcaption>Qualitative comparison on captured scenes with transparent objects.</figcaption></figure>
+          <div class="table-wrap"><table>
+            <caption>All-split tuple accuracy on real scenes (%)</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Quadruplets</th><th scope="col">Triplets</th><th scope="col">Pairs</th></tr></thead>
+            <tbody><tr><th scope="row">MH-DAv2</th><td>61.34</td><td>70.57</td><td>82.56</td></tr><tr><th scope="row">SeeGroup</th><td>70.09</td><td>74.88</td><td>82.62</td></tr><tr class="highlight"><th scope="row">RayPeelDepth</th><td>76.02</td><td>79.22</td><td>87.65</td></tr></tbody>
+          </table></div>
+        </section>
+        <section id="synthetic-result" class="result">
+          <h3>LayeredDepth-Syn</h3>
+          <figure class="figure-card"><a href="assets/synthetic.png"><img src="assets/synthetic.png" width="1900" height="562" loading="lazy" alt="Synthetic RGB scenes with ground-truth depth and predicted layer depths from comparison methods."></a><figcaption>Qualitative comparison of depth and object contours across synthetic layers.</figcaption></figure>
+          <div class="table-wrap"><table>
+            <caption>Layer-existence and termination diagnostics on synthetic scenes</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">T-IoU ↑</th><th scope="col">Count acc. ↑</th><th scope="col">Over-pred. ↓</th><th scope="col">SSUR ↓</th></tr></thead>
+            <tbody><tr><th scope="row">SeeGroup</th><td>0.3016</td><td>0.0241</td><td>0.9722</td><td>0.9789</td></tr><tr class="highlight"><th scope="row">RayPeelDepth</th><td>0.6557</td><td>0.9284</td><td>0.0316</td><td>0.5676</td></tr></tbody>
+          </table></div>
+          <p class="method-note">RayPeelDepth ranks first on 11 of 12 reported dense-depth metrics. SSUR measures spurious depth updates in ground-truth stop regions.</p>
+        </section>
+      </div>
+      <div class="ablation two-column">
+        <div><h3>What each component contributes</h3><p>Residual accumulation eliminates observed order violations in the cumulative ablation. Transmission reasoning yields the largest improvement in layer count. Feature peeling reduces errors further, including depth updates in stop regions.</p></div>
+        <figure class="figure-card"><a href="assets/ablation.png"><img src="assets/ablation.png" width="1300" height="755" loading="lazy" alt="Cumulative module ablation across layer-existence and ray-traversal metrics."></a></figure>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">RayPeelDepth</div></footer>
+</body>
+</html>
