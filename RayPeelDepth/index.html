@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RayPeelDepth (AAAI 2027) estimates a finite, ordered, and conditionally visible sequence of transparent surface depths along each camera ray.">
-  <meta name="theme-color" content="#0d1726">
+  <meta name="theme-color" content="#ffffff">
   <title>RayPeelDepth · AAAI 2027</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -15,12 +15,14 @@
 
   <header class="masthead">
     <div class="wrap nav-row">
-      <a class="wordmark" href="#main"><img src="assets/favicon.svg" width="28" height="28" alt=""><span>RayPeelDepth</span></a>
+      <a class="wordmark" href="#main">
+        <img src="assets/favicon.svg" width="24" height="24" alt="">
+        <span>RayPeelDepth</span>
+      </a>
       <nav aria-label="Page sections">
         <a href="#overview">Overview</a>
         <a href="#method">Method</a>
         <a href="#experiments">Benchmarks</a>
-        <a href="#gallery">Gallery</a>
         <a href="#ablation">Ablation</a>
         <a href="#bibtex">Citation</a>
       </nav>
@@ -29,45 +31,55 @@
 
   <main id="main">
     <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="venue-row">
-            <span class="venue-pill"><span class="pulse-dot" aria-hidden="true"></span>AAAI 2027</span>
-            <span class="kicker-sub">Transparent Multi-Layer Depth Estimation</span>
-          </div>
-          <h1>RayPeelDepth</h1>
-          <p class="title-extension">Ray-wise Surface Peeling for Transparent Multi-Layer Depth Estimation</p>
-          <p class="lede">A single RGB image yields an ordered, finite sequence of visible surfaces along each camera ray, from transparent interfaces to the opaque background beyond.</p>
-
-          <ul class="authors" aria-label="Authors">
-            <li>Xiujian Liang<sup>1,2,*</sup></li>
-            <li>Zheng Huang<sup>3,*</sup></li>
-            <li>Zehao Du<sup>3</sup></li>
-            <li>Jianhua Sun<sup>3,2,†</sup></li>
-          </ul>
-          <p class="affiliations">
-            <span><sup>1</sup>Fudan University</span>
-            <span><sup>2</sup>Shanghai Innovation Institute (SII)</span>
-            <span><sup>3</sup>Shanghai Jiao Tong University</span>
-          </p>
-          <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author (gothic@sjtu.edu.cn)</span></p>
-
-          <div class="actions">
-            <button type="button" class="button primary" data-coming-soon="Paper PDF">Paper / arXiv</button>
-            <button type="button" class="button secondary" data-coming-soon="Code">Code</button>
-            <a class="button ghost" href="#gallery">Visual Gallery</a>
-            <a class="button ghost" href="#bibtex">BibTeX</a>
-            <span class="sr-only" role="status" id="release-status"></span>
-          </div>
+      <div class="wrap hero-inner">
+        <div class="venue-bar">
+          <span class="venue-pill">AAAI 2027</span>
+          <span class="venue-sep" aria-hidden="true">/</span>
+          <span class="venue-note">Transparent Multi-Layer Depth Estimation</span>
         </div>
 
-        <figure class="hero-figure">
-          <a href="assets/teaser.png" class="zoomable" data-lightbox data-caption="Comparison between fixed multi-layer depth slots and Ray-wise Surface Peeling: cumulative transmission controls ray continuation while positive residuals peel surfaces in near-to-far order.">
+        <h1 class="paper-title">RayPeelDepth</h1>
+        <p class="paper-subtitle">Ray-wise Surface Peeling for Transparent Multi-Layer Depth Estimation</p>
+
+        <ul class="authors" aria-label="Authors">
+          <li>Xiujian Liang<sup>1,2,*</sup></li>
+          <li>Zheng Huang<sup>3,*</sup></li>
+          <li>Zehao Du<sup>3</sup></li>
+          <li>Jianhua Sun<sup>3,2,&dagger;</sup></li>
+        </ul>
+        <p class="affiliations">
+          <span><sup>1</sup>Fudan University</span>
+          <span><sup>2</sup>Shanghai Innovation Institute (SII)</span>
+          <span><sup>3</sup>Shanghai Jiao Tong University</span>
+        </p>
+        <p class="author-notes">
+          <span><sup>*</sup>Equal contribution</span>
+          <span class="dot-sep" aria-hidden="true">&middot;</span>
+          <span><sup>&dagger;</sup>Corresponding author (gothic@sjtu.edu.cn)</span>
+        </p>
+
+        <div class="actions">
+          <button type="button" class="button primary" data-coming-soon="Paper PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Paper / arXiv</span>
+          </button>
+          <button type="button" class="button secondary" data-coming-soon="Code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Code</span>
+          </button>
+          <a class="button secondary" href="#bibtex">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/><path d="M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/></svg>
+            <span>BibTeX</span>
+          </a>
+          <span class="sr-only" role="status" id="release-status"></span>
+        </div>
+
+        <figure class="teaser-card">
+          <a href="assets/teaser.png" class="zoomable" data-lightbox data-caption="Figure 1. Comparison between always-active multi-layer predictions and Ray-wise Surface Peeling: cumulative transmission controls ray continuation while positive residuals peel surfaces in near-to-far order.">
             <img src="assets/teaser.png" width="1500" height="1114" alt="Camera ray passing through transparent surfaces before stopping at the background, compared to always-active multi-layer prediction.">
             <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
           </a>
-          <figcaption>Transmission controls where each ray continues; depth advances by a positive residual at each active peeling step.</figcaption>
+          <figcaption><strong>TL;DR:</strong> A single RGB image yields a finite, ordered sequence of visible surfaces along each camera ray. Cumulative transmission gates determine where rays continue, while positive residual increments enforce strict near-to-far depth ordering.</figcaption>
         </figure>
       </div>
     </section>
@@ -133,7 +145,7 @@
         </div>
 
         <figure class="figure-card">
-          <a href="assets/pipeline.png" class="zoomable" data-lightbox data-caption="RayPeelDepth architecture. A shared recurrent block predicts transmission gates, positive depth increments, and peeled visual features. Blue paths denote training-only target mask scheduling.">
+          <a href="assets/pipeline.png" class="zoomable" data-lightbox data-caption="Figure 2. RayPeelDepth architecture. A shared recurrent block predicts transmission gates, positive depth increments, and peeled visual features. Blue paths denote training-only target mask scheduling.">
             <img src="assets/pipeline.png" width="1900" height="892" loading="lazy" alt="RayPeelDepth architecture showing visual encoder features and shared recurrent updates to transmission masks, accumulated depth maps, and peeled features.">
             <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
           </a>
@@ -164,8 +176,8 @@
         <div class="spec-strip">
           <div><strong>Backbone</strong><span>DINOv2 ViT-L (Depth Anything V2 init)</span></div>
           <div><strong>Peeling Steps</strong><span>K = 4 shared steps, decoded at &tau; = 0.01</span></div>
-          <div><strong>Training</strong><span>LayeredDepth-Syn · AdamW (1.4&times;10<sup>&minus;4</sup>) · 50 epochs</span></div>
-          <div><strong>Single-Surface Fidelity</strong><span>97.4% exact count · 0.071 AbsRel (ref 0.069)</span></div>
+          <div><strong>Training</strong><span>LayeredDepth-Syn &middot; AdamW (1.4&times;10<sup>&minus;4</sup>) &middot; 50 epochs</span></div>
+          <div><strong>Single-Surface Fidelity</strong><span>97.4% exact count &middot; 0.071 AbsRel (ref 0.069)</span></div>
         </div>
       </div>
     </section>
@@ -186,9 +198,9 @@
         </div>
 
         <section id="real-result" class="result">
-          <h3>Real LayeredDepth — Zero-Shot Qualitative &amp; Tuple Accuracy</h3>
+          <h3>Real LayeredDepth &mdash; Zero-Shot Qualitative &amp; Tuple Accuracy</h3>
           <figure class="figure-card">
-            <a href="assets/real.png" class="zoomable" data-lightbox data-caption="Qualitative comparison on captured real LayeredDepth scenes (ID 308 dessert glass display and ID 323 laboratory beaker &amp; cylinder). RayPeelDepth locks opaque backgrounds consistently across layers while sharply peeling interior glass surfaces.">
+            <a href="assets/real.png" class="zoomable" data-lightbox data-caption="Figure 3. Qualitative comparison on captured real LayeredDepth scenes (dessert glass display and laboratory beaker &amp; cylinder). RayPeelDepth locks opaque backgrounds consistently across layers while sharply peeling interior glass surfaces.">
               <img src="assets/real.png" width="2200" height="675" loading="lazy" alt="Captured RGB scenes and qualitative depth-layer comparisons on a dessert glass display and laboratory glassware.">
               <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
             </a>
@@ -228,9 +240,9 @@
         </section>
 
         <section id="synthetic-result" class="result">
-          <h3>LayeredDepth-Syn — Dense Multi-Layer Geometry &amp; Traversal Diagnostics</h3>
+          <h3>LayeredDepth-Syn &mdash; Dense Multi-Layer Geometry &amp; Traversal Diagnostics</h3>
           <figure class="figure-card">
-            <a href="assets/synthetic.png" class="zoomable" data-lightbox data-caption="Qualitative comparison on LayeredDepth-Syn (ID 14834 bedroom glass cabinet and ID 14838 bathroom glass shelf). White boxes highlight progressive peeling through transparent shelves and enclosures against ground truth.">
+            <a href="assets/synthetic.png" class="zoomable" data-lightbox data-caption="Figure 4. Qualitative comparison on LayeredDepth-Syn (bedroom glass cabinet and bathroom multi-tier glass shelf). Highlighted boxes show progressive peeling through transparent shelves and enclosures against ground truth.">
               <img src="assets/synthetic.png" width="2200" height="613" loading="lazy" alt="Synthetic RGB scenes with ground-truth depth and predicted layer depths on a bedroom glass cabinet and a bathroom multi-tier glass shelf.">
               <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
             </a>
@@ -288,120 +300,87 @@
       </div>
     </section>
 
-    <section id="gallery" class="tinted">
+    <section id="ablation" class="tinted">
       <div class="wrap section">
-        <div class="gallery-header">
+        <div class="section-head">
           <div>
-            <p class="kicker">Visual Gallery</p>
-            <h2>Multi-scene ray-peeling comparisons</h2>
-            <p class="section-intro">Explore additional captured zero-shot real scenes and dense synthetic scenes. Opaque regions and terminated layers stay strictly locked across steps while multi-layer transparent surfaces peel cleanly from front to back.</p>
+            <p class="kicker">Ablation &amp; Sensitivity</p>
+            <h2>Isolating each architectural mechanism</h2>
           </div>
-          <div class="gallery-cats" role="tablist" aria-label="Gallery category">
-            <button type="button" role="tab" class="cat-btn" aria-selected="true" data-gallery-cat="real">Real Zero-Shot (6)</button>
-            <button type="button" role="tab" class="cat-btn" aria-selected="false" data-gallery-cat="syn">Synthetic GT (4)</button>
-          </div>
+          <p class="section-intro">Cumulative structural additions and matched-capacity isolations verify that residual accumulation secures ordering, transmission reasoning governs count accuracy, and feature peeling sharpens deep layers.</p>
         </div>
 
-        <div class="gallery-toolbar">
-          <div class="scene-pills" role="tablist" aria-label="Scene selector" id="gallery-pills"></div>
-          <div class="gallery-nav">
-            <span class="gallery-counter" id="gallery-counter">1 / 6</span>
-            <button type="button" class="nav-circle" id="gallery-prev" aria-label="Previous scene">&larr;</button>
-            <button type="button" class="nav-circle" id="gallery-next" aria-label="Next scene">&rarr;</button>
-          </div>
-        </div>
+        <div class="ablation-layout">
+          <div class="ablation-left">
+            <div class="table-wrap compact">
+              <table>
+                <caption><strong>Table 4.</strong> Real LayeredDepth ablation (All-Q/T/P, %). Top: cumulative additions; bottom: matched-capacity mechanism isolations.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Variant</th>
+                    <th scope="col">All-Q &uarr;</th>
+                    <th scope="col">All-T &uarr;</th>
+                    <th scope="col">All-P &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Base</th><td>66.84</td><td>72.23</td><td>81.68</td></tr>
+                  <tr><th scope="row">+ RDA (Residual Acc.)</th><td>68.13</td><td>73.54</td><td>83.02</td></tr>
+                  <tr><th scope="row">+ TMR (Transmission Mask)</th><td>74.72</td><td>78.13</td><td>86.84</td></tr>
+                  <tr class="highlight"><th scope="row">+ MGFP (Full Model)</th><td>76.02</td><td>79.22</td><td>87.65</td></tr>
+                  <tr class="divider"><th scope="row">Independent mask (vs. Cumulative)</th><td>75.13</td><td>78.47</td><td>87.18</td></tr>
+                  <tr><th scope="row">Predicted-only (vs. Scheduled)</th><td>75.31</td><td>78.57</td><td>87.08</td></tr>
+                  <tr><th scope="row">Ungated residual (vs. Gated)</th><td>75.48</td><td>78.83</td><td>87.27</td></tr>
+                </tbody>
+              </table>
+            </div>
 
-        <figure class="figure-card gallery-stage">
-          <a href="assets/gallery/real_866.png" id="gallery-link" class="zoomable" data-lightbox data-caption="ID 866 — Frameless glass shower enclosure: floor tiles and bathroom wall stay locked across L1/L3/L5 while glass doors peel cleanly to expose the handle and fixtures.">
-            <img id="gallery-img" src="assets/gallery/real_866.png" width="1397" height="788" loading="lazy" alt="Qualitative comparison for Real scene 866 (glass shower enclosure) across Layer 1, Layer 3, and Layer 5.">
-            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
-          </a>
-          <figcaption id="gallery-caption"><strong>ID 866 · Glass Shower Enclosure (Real Zero-Shot):</strong> Floor tiles, vanity, and side wall stay strictly locked across L1/L3/L5 while the frameless glass partition peels cleanly to expose the handle and shower fixtures.</figcaption>
-        </figure>
+            <div class="sensitivity-grid">
+              <div class="sens-card">
+                <span class="sens-title">Unrolling Depth K &isin; {1, 2, 3, 4, 6}</span>
+                <p>Real All-Q remains stable at <strong>76.02%</strong> when unrolled to K = 6 (syn OP: 0.0316 &rarr; 0.0340).</p>
+              </div>
+              <div class="sens-card">
+                <span class="sens-title">Threshold &tau; &isin; {0.01, 0.02, 0.05}</span>
+                <p>Real All-Q stays consistent across <strong>76.02 / 75.87 / 75.43%</strong> with robust termination.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="figure-card">
+            <a href="assets/ablation.png" class="zoomable" data-lightbox data-caption="Figure 5. Cumulative structural ablation on LayeredDepth-Syn across T-IoU, Count Accuracy, Count MAE, Over-Prediction, SSUR, and Order Violations.">
+              <img src="assets/ablation.png" width="1600" height="966" loading="lazy" alt="Cumulative structural ablation on LayeredDepth-Syn showing monotonic gains from Base to Residual, Mask, and Peeling.">
+              <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+            </a>
+            <figcaption>Cumulative structural ablation on LayeredDepth-Syn. Components are added cumulatively from <em>Abs. depth</em> to <em>+ Peeling</em>.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="ablation" class="wrap section">
-      <div class="section-head">
+    <section id="bibtex" class="wrap section" aria-labelledby="citation-heading">
+      <div class="citation-head">
         <div>
-          <p class="kicker">Ablation &amp; Sensitivity</p>
-          <h2>Isolating each architectural mechanism</h2>
+          <p class="kicker">Citation</p>
+          <h2 id="citation-heading">BibTeX</h2>
         </div>
-        <p class="section-intro">Cumulative structural additions and matched-capacity isolations verify that residual accumulation secures ordering, transmission reasoning governs count accuracy, and feature peeling sharpens deep layers.</p>
+        <button type="button" class="copy-button" data-copy-citation>Copy BibTeX</button>
       </div>
-
-      <div class="ablation-layout">
-        <div class="ablation-left">
-          <div class="table-wrap compact">
-            <table>
-              <caption><strong>Table 4.</strong> Real LayeredDepth ablation (All-Q/T/P, %). Top: cumulative additions; bottom: matched-capacity mechanism isolations.</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Variant</th>
-                  <th scope="col">All-Q &uarr;</th>
-                  <th scope="col">All-T &uarr;</th>
-                  <th scope="col">All-P &uarr;</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Base</th><td>66.84</td><td>72.23</td><td>81.68</td></tr>
-                <tr><th scope="row">+ RDA (Residual Acc.)</th><td>68.13</td><td>73.54</td><td>83.02</td></tr>
-                <tr><th scope="row">+ TMR (Transmission Mask)</th><td>74.72</td><td>78.13</td><td>86.84</td></tr>
-                <tr class="highlight"><th scope="row">+ MGFP (Full Model)</th><td>76.02</td><td>79.22</td><td>87.65</td></tr>
-                <tr class="divider"><th scope="row">Independent mask (vs. Cumulative)</th><td>75.13</td><td>78.47</td><td>87.18</td></tr>
-                <tr><th scope="row">Predicted-only (vs. Scheduled)</th><td>75.31</td><td>78.57</td><td>87.08</td></tr>
-                <tr><th scope="row">Ungated residual (vs. Gated)</th><td>75.48</td><td>78.83</td><td>87.27</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="sensitivity-grid">
-            <div class="sens-card">
-              <span class="sens-title">Unrolling Depth K &isin; {1, 2, 3, 4, 6}</span>
-              <p>Real All-Q remains stable at <strong>76.02%</strong> when unrolled to K = 6 (syn OP: 0.0316 &rarr; 0.0340).</p>
-            </div>
-            <div class="sens-card">
-              <span class="sens-title">Threshold &tau; &isin; {0.01, 0.02, 0.05}</span>
-              <p>Real All-Q stays consistent across <strong>76.02 / 75.87 / 75.43%</strong> with robust termination.</p>
-            </div>
-          </div>
-        </div>
-
-        <figure class="figure-card">
-          <a href="assets/ablation.png" class="zoomable" data-lightbox data-caption="Figure 5. Cumulative structural ablation on LayeredDepth-Syn across T-IoU, Count Accuracy, Count MAE, Over-Prediction, SSUR, and Order Violations.">
-            <img src="assets/ablation.png" width="1600" height="966" loading="lazy" alt="Cumulative structural ablation on LayeredDepth-Syn showing monotonic gains from Base to Residual, Mask, and Peeling.">
-            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
-          </a>
-          <figcaption>Cumulative structural ablation on LayeredDepth-Syn. Components are added cumulatively from <em>Abs. depth</em> to <em>+ Peeling</em>.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="bibtex" class="tinted" aria-labelledby="citation-heading">
-      <div class="wrap section">
-        <div class="citation-head">
-          <div>
-            <p class="kicker">Citation</p>
-            <h2 id="citation-heading">BibTeX</h2>
-          </div>
-          <button type="button" class="copy-button" data-copy-citation>Copy BibTeX</button>
-        </div>
-        <p class="citation-note">Accepted to the AAAI Conference on Artificial Intelligence (<strong>AAAI 2027</strong>). If you find RayPeelDepth useful in your research, please consider citing:</p>
-        <pre class="citation-code"><code id="citation">@inproceedings{liang2027raypeeldepth,
+      <p class="citation-note">Accepted to the AAAI Conference on Artificial Intelligence (<strong>AAAI 2027</strong>). If you find RayPeelDepth useful in your research, please consider citing:</p>
+      <pre class="citation-code"><code id="citation">@inproceedings{liang2027raypeeldepth,
   title     = {RayPeelDepth: Ray-Wise Surface Peeling for Transparent Multi-Layer Depth Estimation},
   author    = {Liang, Xiujian and Huang, Zheng and Du, Zehao and Sun, Jianhua},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year      = {2027}
 }</code></pre>
-        <span class="sr-only" role="status" id="copy-status"></span>
-      </div>
+      <span class="sr-only" role="status" id="copy-status"></span>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-row">
-      <span>RayPeelDepth · AAAI 2027</span>
-      <span>Fudan University · SII · Shanghai Jiao Tong University</span>
+      <span>RayPeelDepth &middot; AAAI 2027</span>
+      <span>Fudan University &middot; SII &middot; Shanghai Jiao Tong University</span>
     </div>
   </footer>
 
