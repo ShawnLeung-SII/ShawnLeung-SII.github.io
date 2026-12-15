@@ -3,117 +3,380 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RayPeelDepth estimates a finite, ordered sequence of transparent surface depths along each camera ray.">
-  <meta name="theme-color" content="#101b2b">
-  <title>RayPeelDepth · Transparent Multi-Layer Depth</title>
+  <meta name="description" content="RayPeelDepth (AAAI 2027) estimates a finite, ordered, and conditionally visible sequence of transparent surface depths along each camera ray.">
+  <meta name="theme-color" content="#0d1726">
+  <title>RayPeelDepth · AAAI 2027</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="page.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="masthead">
     <div class="wrap nav-row">
-      <a class="wordmark" href="#main"><img src="assets/favicon.svg" width="29" height="29" alt="">RayPeelDepth</a>
-      <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#experiments">Results</a><a href="#bibtex">Citation</a></nav>
+      <a class="wordmark" href="#main"><img src="assets/favicon.svg" width="28" height="28" alt=""><span>RayPeelDepth</span></a>
+      <nav aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Benchmarks</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#ablation">Ablation</a>
+        <a href="#bibtex">Citation</a>
+      </nav>
     </div>
   </header>
+
   <main id="main">
     <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">AAAI 2027 · Transparent multi-layer depth estimation</p>
+        <div class="hero-copy">
+          <div class="venue-row">
+            <span class="venue-pill"><span class="pulse-dot" aria-hidden="true"></span>AAAI 2027</span>
+            <span class="kicker-sub">Transparent Multi-Layer Depth Estimation</span>
+          </div>
           <h1>RayPeelDepth</h1>
           <p class="title-extension">Ray-wise Surface Peeling for Transparent Multi-Layer Depth Estimation</p>
-          <p class="lede">A single RGB image yields an ordered sequence of visible surfaces along each camera ray, from transparent interfaces to the background beyond.</p>
+          <p class="lede">A single RGB image yields an ordered, finite sequence of visible surfaces along each camera ray, from transparent interfaces to the opaque background beyond.</p>
+
           <ul class="authors" aria-label="Authors">
             <li>Xiujian Liang<sup>1,2,*</sup></li>
             <li>Zheng Huang<sup>3,*</sup></li>
             <li>Zehao Du<sup>3</sup></li>
             <li>Jianhua Sun<sup>3,2,†</sup></li>
           </ul>
-          <p class="affiliations"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Shanghai Innovation Institute (SII)</span><span><sup>3</sup> Shanghai Jiao Tong University</span></p>
-          <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+          <p class="affiliations">
+            <span><sup>1</sup>Fudan University</span>
+            <span><sup>2</sup>Shanghai Innovation Institute (SII)</span>
+            <span><sup>3</sup>Shanghai Jiao Tong University</span>
+          </p>
+          <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author (gothic@sjtu.edu.cn)</span></p>
+
           <div class="actions">
-            <button type="button" class="button primary" data-coming-soon="arXiv">arXiv</button>
+            <button type="button" class="button primary" data-coming-soon="Paper PDF">Paper / arXiv</button>
             <button type="button" class="button secondary" data-coming-soon="Code">Code</button>
+            <a class="button ghost" href="#gallery">Visual Gallery</a>
+            <a class="button ghost" href="#bibtex">BibTeX</a>
             <span class="sr-only" role="status" id="release-status"></span>
           </div>
         </div>
+
         <figure class="hero-figure">
-          <img src="assets/teaser.png" width="1500" height="1114" alt="Camera ray passing through two transparent surfaces before stopping at the background, with a comparison to fixed multi-layer prediction.">
-          <figcaption>Transmission controls where each ray continues. Depth advances by a positive residual at each active step.</figcaption>
+          <a href="assets/teaser.png" class="zoomable" data-lightbox data-caption="Comparison between fixed multi-layer depth slots and Ray-wise Surface Peeling: cumulative transmission controls ray continuation while positive residuals peel surfaces in near-to-far order.">
+            <img src="assets/teaser.png" width="1500" height="1114" alt="Camera ray passing through transparent surfaces before stopping at the background, compared to always-active multi-layer prediction.">
+            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+          </a>
+          <figcaption>Transmission controls where each ray continues; depth advances by a positive residual at each active peeling step.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="scoreband" aria-label="Key benchmark results">
+    <section class="scoreband" aria-label="Key benchmark highlights">
       <div class="wrap scores">
-        <div><strong>+5.93 <small>pts</small></strong><span>Real All-Q vs. SeeGroup</span></div>
-        <div><strong>92.84<small>%</small></strong><span>Synthetic layer-count accuracy</span></div>
-        <div><strong>0</strong><span>Observed synthetic order violations</span></div>
+        <div>
+          <strong>+5.93 <small>pts</small></strong>
+          <span>Real All-Q gain vs. SeeGroup</span>
+        </div>
+        <div>
+          <strong>+8.32 <small>pts</small></strong>
+          <span>Layer-3 Q gain on real scenes</span>
+        </div>
+        <div>
+          <strong>92.84<small>%</small></strong>
+          <span>Synthetic layer-count accuracy</span>
+        </div>
+        <div>
+          <strong>0</strong>
+          <span>Order violations (17.79M pairs &rarr; 0)</span>
+        </div>
       </div>
     </section>
 
     <section id="overview" class="wrap section two-column">
-      <div><p class="kicker">Overview</p><h2>Estimating depth through transparent surfaces</h2></div>
+      <div>
+        <p class="kicker">Overview</p>
+        <h2>Estimating depth through transparent media</h2>
+        <div class="optical-grid">
+          <article class="optical-card">
+            <span class="optical-tag">01 · Finite</span>
+            <h3>Variable Sequence Length</h3>
+            <p>Opaque pixels stop at Layer 1; multi-pane glass triggers deeper steps only while rays transmit.</p>
+          </article>
+          <article class="optical-card">
+            <span class="optical-tag">02 · Ordered</span>
+            <h3>Monotone Near-to-Far</h3>
+            <p>Nonnegative depth residuals enforce strict physical surface ordering by construction.</p>
+          </article>
+          <article class="optical-card">
+            <span class="optical-tag">03 · Conditional</span>
+            <h3>Masked Feature Peeling</h3>
+            <p>Cumulative transmission gates suppress spurious updates on already-terminated rays.</p>
+          </article>
+        </div>
+      </div>
       <div class="body-copy">
-        <p>A camera ray passing through glass can encounter the front surface, the rear surface, and the scene behind it. Neighboring pixels can see a different number of surfaces. Ray-wise Surface Peeling represents each pixel as a finite, near-to-far sequence with a learned continuation decision at each step.</p>
-        <p>RayPeelDepth combines cumulative transmission masks, positive depth increments, and mask-guided feature updates in a shared recurrent block. The continuation state determines which predicted surfaces are retained at inference.</p>
+        <p>Transparent objects create complex optical paths: a single camera ray passing through glass can intersect a front surface, a rear interface, and an opaque background behind it, while neighboring pixels on opaque objects terminate immediately at the first hit.</p>
+        <p>Existing multi-layer approaches either allocate a fixed stack of always-active depth heads or relax slots into unordered depth events, leading to severe over-prediction, out-of-order layers, and background drift across layers.</p>
+        <p><strong>RayPeelDepth</strong> reframes multi-layer depth estimation as <em>Ray-wise Surface Peeling</em>: each pixel emits a finite, near-to-far sequence governed by a learned continuation gate, positive residual accumulation, and mask-guided feature updates inside a shared recurrent block.</p>
       </div>
     </section>
 
     <section id="method" class="tinted">
       <div class="wrap section">
-        <p class="kicker">Method</p>
-        <h2>A shared block peels surfaces in depth order</h2>
-        <p class="section-intro">A visual encoder extracts features from RGB. Each peeling step updates the active-ray mask, accumulated depth, and features for the next step.</p>
-        <figure class="figure-card">
-          <a href="assets/pipeline.png"><img src="assets/pipeline.png" width="1900" height="892" loading="lazy" alt="RayPeelDepth architecture with visual features and shared recurrent updates to masks, depth maps, and features."></a>
-          <figcaption>RayPeelDepth architecture. Blue arrows show training-only mask guidance.</figcaption>
-        </figure>
-        <div class="modules">
-          <article><h3>Transmission mask reasoning</h3><p>Multiply the previous active mask by the current continuation gate. The cumulative mask can only decrease along a ray.</p><div class="equation" aria-label="M k equals M k minus one times G k">M<sub>k</sub> = M<sub>k−1</sub> G<sub>k</sub></div></article>
-          <article><h3>Residual depth accumulation</h3><p>Add a nonnegative, mask-weighted depth increment. Accumulated depth stays ordered from near to far.</p><div class="equation" aria-label="D k equals D k minus one plus M k times delta k">D<sub>k</sub> = D<sub>k−1</sub> + M<sub>k</sub> Δ<sub>k</sub></div></article>
-          <article><h3>Mask-guided feature peeling</h3><p>Gate feature updates with the continuation state. During training, feature guidance gradually shifts from target masks to predicted masks.</p></article>
+        <div class="section-head">
+          <div>
+            <p class="kicker">Method</p>
+            <h2>A shared recurrent block peels surfaces in depth order</h2>
+          </div>
+          <p class="section-intro">A DINOv2 ViT-L backbone initialized from Depth Anything V2 extracts multi-scale RGB features. Each shared step updates the cumulative active-ray mask, accumulated depth, and residual visual features.</p>
         </div>
-        <p class="method-note">The reported model uses four shared peeling steps. At inference, it emits layers whose cumulative active mask exceeds 0.01.</p>
+
+        <figure class="figure-card">
+          <a href="assets/pipeline.png" class="zoomable" data-lightbox data-caption="RayPeelDepth architecture. A shared recurrent block predicts transmission gates, positive depth increments, and peeled visual features. Blue paths denote training-only target mask scheduling.">
+            <img src="assets/pipeline.png" width="1900" height="892" loading="lazy" alt="RayPeelDepth architecture showing visual encoder features and shared recurrent updates to transmission masks, accumulated depth maps, and peeled features.">
+            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+          </a>
+          <figcaption>RayPeelDepth architecture with <em>K = 4</em> shared peeling steps. Blue arrows indicate scheduled training-only mask guidance.</figcaption>
+        </figure>
+
+        <div class="modules">
+          <article>
+            <span class="mod-num">Module 01</span>
+            <h3>Transmission Mask Reasoning</h3>
+            <p>Multiplies the previous active-ray mask by the predicted continuation gate, guaranteeing monotonic ray termination.</p>
+            <div class="equation" aria-label="M k equals M k minus one times G k">M<sub>k</sub> = M<sub>k&minus;1</sub> G<sub>k</sub></div>
+          </article>
+          <article>
+            <span class="mod-num">Module 02</span>
+            <h3>Residual Depth Accumulation</h3>
+            <p>Accumulates nonnegative, mask-gated depth increments so predicted layers remain ordered from near to far.</p>
+            <div class="equation" aria-label="D k equals D k minus one plus M k times delta k">D<sub>k</sub> = D<sub>k&minus;1</sub> + M<sub>k</sub> &Delta;<sub>k</sub></div>
+          </article>
+          <article>
+            <span class="mod-num">Module 03</span>
+            <h3>Mask-Guided Feature Peeling</h3>
+            <p>Modulates recurrent feature evolution with the continuation state and schedules guidance from ground-truth to predicted masks.</p>
+            <div class="equation" aria-label="F k updated via M k">F<sub>k</sub> = Peel(F<sub>k&minus;1</sub>, M<sub>k</sub>)</div>
+          </article>
+        </div>
+
+        <div class="spec-strip">
+          <div><strong>Backbone</strong><span>DINOv2 ViT-L (Depth Anything V2 init)</span></div>
+          <div><strong>Peeling Steps</strong><span>K = 4 shared steps, decoded at &tau; = 0.01</span></div>
+          <div><strong>Training</strong><span>LayeredDepth-Syn · AdamW (1.4&times;10<sup>&minus;4</sup>) · 50 epochs</span></div>
+          <div><strong>Single-Surface Fidelity</strong><span>97.4% exact count · 0.071 AbsRel (ref 0.069)</span></div>
+        </div>
       </div>
     </section>
 
     <section id="experiments" class="wrap section">
-      <p class="kicker">Experiments</p>
-      <h2>Real and synthetic benchmarks</h2>
-      <p class="section-intro">Training uses dense supervision from LayeredDepth-Syn. Evaluation covers synthetic layer geometry and zero-shot transfer to captured LayeredDepth scenes.</p>
+      <div class="section-head">
+        <div>
+          <p class="kicker">Benchmarks</p>
+          <h2>Real zero-shot &amp; synthetic evaluations</h2>
+        </div>
+        <p class="section-intro">Trained solely on dense synthetic LayeredDepth-Syn data and evaluated both on captured real scenes (zero-shot) and dense synthetic benchmarks.</p>
+      </div>
+
       <div class="benchmarks" data-benchmarks>
         <div class="switcher" aria-label="Benchmarks">
-          <a id="tab-real" href="#real-result">Real scenes</a><a id="tab-syn" href="#synthetic-result">Synthetic scenes</a>
+          <a id="tab-real" href="#real-result">Real Benchmark: LayeredDepth (Zero-Shot)</a>
+          <a id="tab-syn" href="#synthetic-result">Synthetic Benchmark: LayeredDepth-Syn</a>
         </div>
+
         <section id="real-result" class="result">
-          <h3>LayeredDepth</h3>
-          <figure class="figure-card"><a href="assets/real.png"><img src="assets/real.png" width="2200" height="675" loading="lazy" alt="Captured RGB scenes and qualitative depth-layer comparisons on a dessert glass display and laboratory glassware."></a><figcaption>Qualitative comparison on the real LayeredDepth benchmark (dessert glass display and laboratory glassware). RayPeelDepth preserves transparent-object boundaries and keeps opaque regions consistent across layers while recovering coherent deeper geometry. The shared colorbar denotes relative depth (Near to Far).</figcaption></figure>
-          <div class="table-wrap"><table>
-            <caption>All-split tuple accuracy on real scenes (%)</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">Quadruplets</th><th scope="col">Triplets</th><th scope="col">Pairs</th></tr></thead>
-            <tbody><tr><th scope="row">MH-DAv2</th><td>61.34</td><td>70.57</td><td>82.56</td></tr><tr><th scope="row">SeeGroup</th><td>70.09</td><td>74.88</td><td>82.62</td></tr><tr class="highlight"><th scope="row">RayPeelDepth</th><td>76.02</td><td>79.22</td><td>87.65</td></tr></tbody>
-          </table></div>
+          <h3>Real LayeredDepth — Zero-Shot Qualitative &amp; Tuple Accuracy</h3>
+          <figure class="figure-card">
+            <a href="assets/real.png" class="zoomable" data-lightbox data-caption="Qualitative comparison on captured real LayeredDepth scenes (ID 308 dessert glass display and ID 323 laboratory beaker &amp; cylinder). RayPeelDepth locks opaque backgrounds consistently across layers while sharply peeling interior glass surfaces.">
+              <img src="assets/real.png" width="2200" height="675" loading="lazy" alt="Captured RGB scenes and qualitative depth-layer comparisons on a dessert glass display and laboratory glassware.">
+              <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+            </a>
+            <figcaption>Qualitative comparison on the real LayeredDepth benchmark (dessert glass display and laboratory glassware). RayPeelDepth preserves transparent boundaries and keeps opaque regions invariant across layers while recovering coherent deeper geometry. The shared colorbar denotes relative depth (Near to Far).</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <caption><strong>Table 1.</strong> Tuple-wise quantitative comparison on the real LayeredDepth benchmark (%). Zero-shot evaluation without real-data fine-tuning. Best in <strong>bold</strong>, second-best <u>underlined</u>.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">Method</th>
+                  <th scope="colgroup" colspan="3">All</th>
+                  <th scope="colgroup" colspan="3">Mixed</th>
+                  <th scope="colgroup" colspan="3">Layer 1</th>
+                  <th scope="colgroup" colspan="3">Layer 3</th>
+                  <th scope="colgroup" colspan="3">Layer 5</th>
+                </tr>
+                <tr class="subhead">
+                  <th>Q</th><th>T</th><th>P</th>
+                  <th>Q</th><th>T</th><th>P</th>
+                  <th>Q</th><th>T</th><th>P</th>
+                  <th>Q</th><th>T</th><th>P</th>
+                  <th>Q</th><th>T</th><th>P</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">MH-NW</th><td>25.32</td><td>41.65</td><td>63.95</td><td>25.44</td><td>46.22</td><td>74.91</td><td>24.16</td><td>39.85</td><td>65.59</td><td>27.60</td><td>38.39</td><td>54.22</td><td>27.11</td><td>34.28</td><td>47.33</td></tr>
+                <tr><th scope="row">IC-NW</th><td>26.90</td><td>45.25</td><td>66.35</td><td>28.67</td><td>52.45</td><td>80.74</td><td>24.05</td><td>41.42</td><td>66.72</td><td>30.01</td><td>41.61</td><td>55.66</td><td>29.86</td><td>40.34</td><td>52.26</td></tr>
+                <tr><th scope="row">Rec-NW</th><td>23.77</td><td>40.70</td><td>62.26</td><td>22.97</td><td>42.01</td><td>69.40</td><td>25.91</td><td>44.64</td><td>68.13</td><td>20.50</td><td>30.42</td><td>48.59</td><td>20.34</td><td>27.73</td><td>42.41</td></tr>
+                <tr><th scope="row">MH-DAv2</th><td>61.34</td><td>70.57</td><td>82.56</td><td>60.23</td><td>71.91</td><td>90.41</td><td>65.62</td><td>74.41</td><td>85.81</td><td>54.36</td><td>60.75</td><td><u>72.87</u></td><td>51.99</td><td>56.42</td><td>63.99</td></tr>
+                <tr><th scope="row">SeeGroup</th><td><u>70.09</u></td><td><u>74.88</u></td><td><u>82.62</u></td><td><u>70.84</u></td><td><u>76.94</u></td><td><u>92.56</u></td><td><u>72.73</u></td><td><u>77.64</u></td><td><u>87.04</u></td><td><u>63.75</u></td><td><u>66.19</u></td><td>69.14</td><td><u>60.21</u></td><td><u>62.32</u></td><td><u>64.32</u></td></tr>
+                <tr class="highlight"><th scope="row">RayPeelDepth (Ours)</th><td>76.02</td><td>79.22</td><td>87.65</td><td>75.83</td><td>79.40</td><td>94.26</td><td>78.58</td><td>82.41</td><td>90.69</td><td>72.07</td><td>73.52</td><td>79.78</td><td>61.34</td><td>63.14</td><td>65.97</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
+
         <section id="synthetic-result" class="result">
-          <h3>LayeredDepth-Syn</h3>
-          <figure class="figure-card"><a href="assets/synthetic.png"><img src="assets/synthetic.png" width="2200" height="613" loading="lazy" alt="Synthetic RGB scenes with ground-truth depth and predicted layer depths on a bedroom glass cabinet and a bathroom multi-tier glass shelf."></a><figcaption>Qualitative comparison on LayeredDepth-Syn (bedroom glass cabinet and bathroom multi-tier glass shelf). Highlighted boxes indicate transparent peeling regions where RayPeelDepth recovers cleaner surface contours and more consistent structures across successive depth layers.</figcaption></figure>
-          <div class="table-wrap"><table>
-            <caption>Layer-existence and termination diagnostics on synthetic scenes</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">T-IoU ↑</th><th scope="col">Count acc. ↑</th><th scope="col">Over-pred. ↓</th><th scope="col">SSUR ↓</th></tr></thead>
-            <tbody><tr><th scope="row">SeeGroup</th><td>0.3016</td><td>0.0241</td><td>0.9722</td><td>0.9789</td></tr><tr class="highlight"><th scope="row">RayPeelDepth</th><td>0.6557</td><td>0.9284</td><td>0.0316</td><td>0.5676</td></tr></tbody>
-          </table></div>
-          <p class="method-note">RayPeelDepth ranks first on 11 of 12 reported dense-depth metrics. SSUR measures spurious depth updates in ground-truth stop regions.</p>
+          <h3>LayeredDepth-Syn — Dense Multi-Layer Geometry &amp; Traversal Diagnostics</h3>
+          <figure class="figure-card">
+            <a href="assets/synthetic.png" class="zoomable" data-lightbox data-caption="Qualitative comparison on LayeredDepth-Syn (ID 14834 bedroom glass cabinet and ID 14838 bathroom glass shelf). White boxes highlight progressive peeling through transparent shelves and enclosures against ground truth.">
+              <img src="assets/synthetic.png" width="2200" height="613" loading="lazy" alt="Synthetic RGB scenes with ground-truth depth and predicted layer depths on a bedroom glass cabinet and a bathroom multi-tier glass shelf.">
+              <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+            </a>
+            <figcaption>Qualitative comparison on LayeredDepth-Syn (bedroom glass cabinet and bathroom multi-tier glass shelf). Highlighted boxes indicate transparent peeling regions where RayPeelDepth recovers cleaner contours and consistent structures across successive layers.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <caption><strong>Table 2.</strong> Dense multi-layer depth accuracy on LayeredDepth-Syn (metrics scaled by 100). RayPeelDepth ranks first on 11 of 12 layer-wise metrics.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">Method</th>
+                  <th scope="colgroup" colspan="4">Layer 1</th>
+                  <th scope="colgroup" colspan="4">Layer 3</th>
+                  <th scope="colgroup" colspan="4">Layer 5</th>
+                </tr>
+                <tr class="subhead">
+                  <th>AbsRel &darr;</th><th>RMS &darr;</th><th>&delta;<sub>1</sub> &uarr;</th><th>&delta;<sub>2</sub> &uarr;</th>
+                  <th>AbsRel &darr;</th><th>RMS &darr;</th><th>&delta;<sub>1</sub> &uarr;</th><th>&delta;<sub>2</sub> &uarr;</th>
+                  <th>AbsRel &darr;</th><th>RMS &darr;</th><th>&delta;<sub>1</sub> &uarr;</th><th>&delta;<sub>2</sub> &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">MH-NW</th><td>17.97</td><td>23.41</td><td>83.08</td><td>93.14</td><td>15.90</td><td>47.39</td><td>80.15</td><td>93.89</td><td>14.58</td><td>47.51</td><td>81.48</td><td>94.12</td></tr>
+                <tr><th scope="row">IC-NW</th><td>17.26</td><td>23.70</td><td>83.02</td><td>93.27</td><td>16.25</td><td>48.19</td><td>79.63</td><td>93.72</td><td>15.03</td><td>48.11</td><td>80.61</td><td>93.97</td></tr>
+                <tr><th scope="row">Rec-NW</th><td>17.23</td><td>25.53</td><td>81.89</td><td>93.37</td><td>17.61</td><td>51.79</td><td>76.39</td><td>92.53</td><td>17.25</td><td>52.53</td><td>76.54</td><td>92.20</td></tr>
+                <tr><th scope="row">MH-DAv2</th><td><u>8.24</u></td><td><u>15.21</u></td><td><u>93.43</u></td><td><u>97.73</u></td><td><u>10.68</u></td><td>37.97</td><td>88.76</td><td><u>96.83</u></td><td><u>11.15</u></td><td>40.67</td><td>87.51</td><td><u>96.40</u></td></tr>
+                <tr><th scope="row">SeeGroup</th><td>9.82</td><td>17.00</td><td>90.72</td><td>97.09</td><td>11.70</td><td><strong>24.42</strong></td><td><u>88.92</u></td><td>96.15</td><td>13.29</td><td><u>28.37</u></td><td><u>87.92</u></td><td>95.30</td></tr>
+                <tr class="highlight"><th scope="row">RayPeelDepth (Ours)</th><td>7.93</td><td>14.58</td><td>94.33</td><td>98.02</td><td>10.35</td><td><u>25.09</u></td><td>89.93</td><td>97.13</td><td>10.20</td><td>27.93</td><td>88.59</td><td>96.97</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption><strong>Table 3.</strong> Ray-wise surface traversal diagnostics on LayeredDepth-Syn: layer-existence (T-IoU, Count Acc/MAE, Over-Pred.), termination stability (SSUR), and near-to-far ordering (OVR &times;10<sup>&minus;3</sup>, 17.79M pairs &rarr; 0).</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">T-IoU &uarr;</th>
+                  <th scope="col">Count Acc. &uarr;</th>
+                  <th scope="col">Count MAE &darr;</th>
+                  <th scope="col">Over-Pred. &darr;</th>
+                  <th scope="col">SSUR &darr;</th>
+                  <th scope="col">OVR (&times;10<sup>&minus;3</sup>) &darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">SeeGroup</th><td>0.3016</td><td>0.0241</td><td>2.7521</td><td>0.9722</td><td>0.9789</td><td>12.90</td></tr>
+                <tr class="highlight"><th scope="row">RayPeelDepth (Ours)</th><td>0.6557</td><td>0.9284</td><td>0.0866</td><td>0.0316</td><td>0.5676</td><td>0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
-      </div>
-      <div class="ablation two-column">
-        <div><h3>What each component contributes</h3><p>Residual accumulation eliminates observed order violations in the cumulative ablation. Transmission reasoning yields the largest improvement in layer count. Feature peeling reduces errors further, including depth updates in stop regions.</p></div>
-        <figure class="figure-card"><a href="assets/ablation.png"><img src="assets/ablation.png" width="1600" height="966" loading="lazy" alt="Cumulative module ablation across layer-existence and ray-traversal metrics."></a><figcaption>Cumulative structural ablation on LayeredDepth-Syn across layer-existence, termination, and ordering diagnostics.</figcaption></figure>
       </div>
     </section>
+
+    <section id="gallery" class="tinted">
+      <div class="wrap section">
+        <div class="gallery-header">
+          <div>
+            <p class="kicker">Visual Gallery</p>
+            <h2>Multi-scene ray-peeling comparisons</h2>
+            <p class="section-intro">Explore additional captured zero-shot real scenes and dense synthetic scenes. Opaque regions and terminated layers stay strictly locked across steps while multi-layer transparent surfaces peel cleanly from front to back.</p>
+          </div>
+          <div class="gallery-cats" role="tablist" aria-label="Gallery category">
+            <button type="button" role="tab" class="cat-btn" aria-selected="true" data-gallery-cat="real">Real Zero-Shot (6)</button>
+            <button type="button" role="tab" class="cat-btn" aria-selected="false" data-gallery-cat="syn">Synthetic GT (4)</button>
+          </div>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="scene-pills" role="tablist" aria-label="Scene selector" id="gallery-pills"></div>
+          <div class="gallery-nav">
+            <span class="gallery-counter" id="gallery-counter">1 / 6</span>
+            <button type="button" class="nav-circle" id="gallery-prev" aria-label="Previous scene">&larr;</button>
+            <button type="button" class="nav-circle" id="gallery-next" aria-label="Next scene">&rarr;</button>
+          </div>
+        </div>
+
+        <figure class="figure-card gallery-stage">
+          <a href="assets/gallery/real_866.png" id="gallery-link" class="zoomable" data-lightbox data-caption="ID 866 — Frameless glass shower enclosure: floor tiles and bathroom wall stay locked across L1/L3/L5 while glass doors peel cleanly to expose the handle and fixtures.">
+            <img id="gallery-img" src="assets/gallery/real_866.png" width="1397" height="788" loading="lazy" alt="Qualitative comparison for Real scene 866 (glass shower enclosure) across Layer 1, Layer 3, and Layer 5.">
+            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+          </a>
+          <figcaption id="gallery-caption"><strong>ID 866 · Glass Shower Enclosure (Real Zero-Shot):</strong> Floor tiles, vanity, and side wall stay strictly locked across L1/L3/L5 while the frameless glass partition peels cleanly to expose the handle and shower fixtures.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ablation" class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Ablation &amp; Sensitivity</p>
+          <h2>Isolating each architectural mechanism</h2>
+        </div>
+        <p class="section-intro">Cumulative structural additions and matched-capacity isolations verify that residual accumulation secures ordering, transmission reasoning governs count accuracy, and feature peeling sharpens deep layers.</p>
+      </div>
+
+      <div class="ablation-layout">
+        <div class="ablation-left">
+          <div class="table-wrap compact">
+            <table>
+              <caption><strong>Table 4.</strong> Real LayeredDepth ablation (All-Q/T/P, %). Top: cumulative additions; bottom: matched-capacity mechanism isolations.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Variant</th>
+                  <th scope="col">All-Q &uarr;</th>
+                  <th scope="col">All-T &uarr;</th>
+                  <th scope="col">All-P &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Base</th><td>66.84</td><td>72.23</td><td>81.68</td></tr>
+                <tr><th scope="row">+ RDA (Residual Acc.)</th><td>68.13</td><td>73.54</td><td>83.02</td></tr>
+                <tr><th scope="row">+ TMR (Transmission Mask)</th><td>74.72</td><td>78.13</td><td>86.84</td></tr>
+                <tr class="highlight"><th scope="row">+ MGFP (Full Model)</th><td>76.02</td><td>79.22</td><td>87.65</td></tr>
+                <tr class="divider"><th scope="row">Independent mask (vs. Cumulative)</th><td>75.13</td><td>78.47</td><td>87.18</td></tr>
+                <tr><th scope="row">Predicted-only (vs. Scheduled)</th><td>75.31</td><td>78.57</td><td>87.08</td></tr>
+                <tr><th scope="row">Ungated residual (vs. Gated)</th><td>75.48</td><td>78.83</td><td>87.27</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sensitivity-grid">
+            <div class="sens-card">
+              <span class="sens-title">Unrolling Depth K &isin; {1, 2, 3, 4, 6}</span>
+              <p>Real All-Q remains stable at <strong>76.02%</strong> when unrolled to K = 6 (syn OP: 0.0316 &rarr; 0.0340).</p>
+            </div>
+            <div class="sens-card">
+              <span class="sens-title">Threshold &tau; &isin; {0.01, 0.02, 0.05}</span>
+              <p>Real All-Q stays consistent across <strong>76.02 / 75.87 / 75.43%</strong> with robust termination.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <a href="assets/ablation.png" class="zoomable" data-lightbox data-caption="Figure 5. Cumulative structural ablation on LayeredDepth-Syn across T-IoU, Count Accuracy, Count MAE, Over-Prediction, SSUR, and Order Violations.">
+            <img src="assets/ablation.png" width="1600" height="966" loading="lazy" alt="Cumulative structural ablation on LayeredDepth-Syn showing monotonic gains from Base to Residual, Mask, and Peeling.">
+            <span class="zoom-badge" aria-hidden="true">Click to enlarge</span>
+          </a>
+          <figcaption>Cumulative structural ablation on LayeredDepth-Syn. Components are added cumulatively from <em>Abs. depth</em> to <em>+ Peeling</em>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="bibtex" class="tinted" aria-labelledby="citation-heading">
       <div class="wrap section">
         <div class="citation-head">
@@ -123,7 +386,7 @@
           </div>
           <button type="button" class="copy-button" data-copy-citation>Copy BibTeX</button>
         </div>
-        <p class="citation-note">Accepted to the AAAI Conference on Artificial Intelligence (AAAI 2027). If you find RayPeelDepth useful in your research, please consider citing:</p>
+        <p class="citation-note">Accepted to the AAAI Conference on Artificial Intelligence (<strong>AAAI 2027</strong>). If you find RayPeelDepth useful in your research, please consider citing:</p>
         <pre class="citation-code"><code id="citation">@inproceedings{liang2027raypeeldepth,
   title     = {RayPeelDepth: Ray-Wise Surface Peeling for Transparent Multi-Layer Depth Estimation},
   author    = {Liang, Xiujian and Huang, Zheng and Du, Zehao and Sun, Jianhua},
@@ -134,6 +397,21 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap">RayPeelDepth · AAAI 2027</div></footer>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>RayPeelDepth · AAAI 2027</span>
+      <span>Fudan University · SII · Shanghai Jiao Tong University</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged view">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
 </body>
 </html>
