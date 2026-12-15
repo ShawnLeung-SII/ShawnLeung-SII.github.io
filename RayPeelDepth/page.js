@@ -61,3 +61,32 @@ function selectFromHash() {
 activate(0);
 selectFromHash();
 window.addEventListener('hashchange', selectFromHash);
+
+const copyButton = document.querySelector('[data-copy-citation]');
+const citationCode = document.querySelector('#citation');
+const copyStatus = document.querySelector('#copy-status');
+
+if (copyButton && citationCode) {
+  copyButton.addEventListener('click', async () => {
+    const text = citationCode.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    copyButton.textContent = 'Copied!';
+    copyButton.classList.add('copied');
+    if (copyStatus) copyStatus.textContent = 'BibTeX citation copied to clipboard.';
+    setTimeout(() => {
+      copyButton.textContent = 'Copy BibTeX';
+      copyButton.classList.remove('copied');
+    }, 1800);
+  });
+}

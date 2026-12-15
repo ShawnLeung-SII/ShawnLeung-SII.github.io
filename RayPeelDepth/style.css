@@ -40,7 +40,9 @@ h3 { font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-weight: 700; }
 .authors { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 1.2rem 0 0; padding: 0; list-style: none; color: #e1ebf4; font-weight: 650; }
 .authors li { white-space: nowrap; }
 .authors sup { margin-left: .18rem; color: #a6e4d8; font-size: .74em; }
-.author-notes { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin-top: .45rem; color: #c6d5e3; font-size: .9rem; }
+.affiliations { display: flex; flex-wrap: wrap; gap: .15rem .9rem; margin-top: .5rem; color: #c6d5e3; font-size: .92rem; }
+.affiliations sup { color: #a6e4d8; margin-right: .15rem; }
+.author-notes { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin-top: .35rem; color: #c6d5e3; font-size: .88rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
 .button { min-width: 9rem; padding: .65rem 1rem; border: 1px solid transparent; border-radius: .45rem; font: inherit; font-weight: 700; cursor: pointer; }
 .button.primary { background: #a6e4d8; color: #102e30; }
@@ -86,6 +88,12 @@ th:first-child { text-align: left; }
 thead { background: var(--tint); }
 .highlight { color: #155751; background: #eaf5f2; font-weight: 750; }
 .ablation { margin-top: 2.6rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.citation-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.citation-note { color: var(--text); max-width: 66ch; margin-bottom: 1.1rem; }
+.citation-code { margin: 0; padding: 1.15rem 1.35rem; background: var(--dark); color: #e6f1fa; border-radius: .65rem; border: 1px solid #24374b; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; line-height: 1.55; }
+.copy-button { padding: .55rem 1rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--paper); color: var(--accent); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.copy-button:hover { background: #e6f4f1; }
+.copy-button.copied { background: var(--accent); color: var(--paper); }
 footer { color: #d7e5ef; background: var(--dark); padding-block: 1.35rem; font-weight: 650; }
 @media (max-width: 790px) {
   .hero-grid, .two-column { grid-template-columns: 1fr; }

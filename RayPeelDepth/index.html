@@ -22,16 +22,17 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="kicker">Transparent multi-layer depth estimation</p>
+          <p class="kicker">AAAI 2027 · Transparent multi-layer depth estimation</p>
           <h1>RayPeelDepth</h1>
           <p class="title-extension">Ray-wise Surface Peeling for Transparent Multi-Layer Depth Estimation</p>
           <p class="lede">A single RGB image yields an ordered sequence of visible surfaces along each camera ray, from transparent interfaces to the background beyond.</p>
           <ul class="authors" aria-label="Authors">
             <li>Xiujian Liang<sup>1,2,*</sup></li>
-            <li>Zheng Huang<sup>3,2,*</sup></li>
+            <li>Zheng Huang<sup>3,*</sup></li>
             <li>Zehao Du<sup>3</sup></li>
             <li>Jianhua Sun<sup>3,2,†</sup></li>
           </ul>
+          <p class="affiliations"><span><sup>1</sup> Fudan University</span><span><sup>2</sup> Shanghai Innovation Institute (SII)</span><span><sup>3</sup> Shanghai Jiao Tong University</span></p>
           <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
           <div class="actions">
             <button type="button" class="button primary" data-coming-soon="arXiv">arXiv</button>
@@ -90,7 +91,7 @@
         </div>
         <section id="real-result" class="result">
           <h3>LayeredDepth</h3>
-          <figure class="figure-card"><a href="assets/real.png"><img src="assets/real.png" width="1900" height="631" loading="lazy" alt="Captured RGB scenes and visual comparisons of the predicted depths at different layers."></a><figcaption>Qualitative comparison on captured scenes with transparent objects.</figcaption></figure>
+          <figure class="figure-card"><a href="assets/real.png"><img src="assets/real.png" width="2200" height="675" loading="lazy" alt="Captured RGB scenes and qualitative depth-layer comparisons on a dessert glass display and laboratory glassware."></a><figcaption>Qualitative comparison on the real LayeredDepth benchmark (dessert glass display and laboratory glassware). RayPeelDepth preserves transparent-object boundaries and keeps opaque regions consistent across layers while recovering coherent deeper geometry. The shared colorbar denotes relative depth (Near to Far).</figcaption></figure>
           <div class="table-wrap"><table>
             <caption>All-split tuple accuracy on real scenes (%)</caption>
             <thead><tr><th scope="col">Method</th><th scope="col">Quadruplets</th><th scope="col">Triplets</th><th scope="col">Pairs</th></tr></thead>
@@ -99,7 +100,7 @@
         </section>
         <section id="synthetic-result" class="result">
           <h3>LayeredDepth-Syn</h3>
-          <figure class="figure-card"><a href="assets/synthetic.png"><img src="assets/synthetic.png" width="1900" height="562" loading="lazy" alt="Synthetic RGB scenes with ground-truth depth and predicted layer depths from comparison methods."></a><figcaption>Qualitative comparison of depth and object contours across synthetic layers.</figcaption></figure>
+          <figure class="figure-card"><a href="assets/synthetic.png"><img src="assets/synthetic.png" width="2200" height="613" loading="lazy" alt="Synthetic RGB scenes with ground-truth depth and predicted layer depths on a bedroom glass cabinet and a bathroom multi-tier glass shelf."></a><figcaption>Qualitative comparison on LayeredDepth-Syn (bedroom glass cabinet and bathroom multi-tier glass shelf). Highlighted boxes indicate transparent peeling regions where RayPeelDepth recovers cleaner surface contours and more consistent structures across successive depth layers.</figcaption></figure>
           <div class="table-wrap"><table>
             <caption>Layer-existence and termination diagnostics on synthetic scenes</caption>
             <thead><tr><th scope="col">Method</th><th scope="col">T-IoU ↑</th><th scope="col">Count acc. ↑</th><th scope="col">Over-pred. ↓</th><th scope="col">SSUR ↓</th></tr></thead>
@@ -110,16 +111,29 @@
       </div>
       <div class="ablation two-column">
         <div><h3>What each component contributes</h3><p>Residual accumulation eliminates observed order violations in the cumulative ablation. Transmission reasoning yields the largest improvement in layer count. Feature peeling reduces errors further, including depth updates in stop regions.</p></div>
-        <figure class="figure-card"><a href="assets/ablation.png"><img src="assets/ablation.png" width="1300" height="755" loading="lazy" alt="Cumulative module ablation across layer-existence and ray-traversal metrics."></a></figure>
+        <figure class="figure-card"><a href="assets/ablation.png"><img src="assets/ablation.png" width="1600" height="966" loading="lazy" alt="Cumulative module ablation across layer-existence and ray-traversal metrics."></a><figcaption>Cumulative structural ablation on LayeredDepth-Syn across layer-existence, termination, and ordering diagnostics.</figcaption></figure>
       </div>
     </section>
     <section id="bibtex" class="tinted" aria-labelledby="citation-heading">
       <div class="wrap section">
-        <h2 id="citation-heading">Citation</h2>
-        <pre hidden><code id="citation"></code></pre>
+        <div class="citation-head">
+          <div>
+            <p class="kicker">Citation</p>
+            <h2 id="citation-heading">BibTeX</h2>
+          </div>
+          <button type="button" class="copy-button" data-copy-citation>Copy BibTeX</button>
+        </div>
+        <p class="citation-note">Accepted to the AAAI Conference on Artificial Intelligence (AAAI 2027). If you find RayPeelDepth useful in your research, please consider citing:</p>
+        <pre class="citation-code"><code id="citation">@inproceedings{liang2027raypeeldepth,
+  title     = {RayPeelDepth: Ray-Wise Surface Peeling for Transparent Multi-Layer Depth Estimation},
+  author    = {Liang, Xiujian and Huang, Zheng and Du, Zehao and Sun, Jianhua},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</code></pre>
+        <span class="sr-only" role="status" id="copy-status"></span>
       </div>
     </section>
   </main>
-  <footer><div class="wrap">RayPeelDepth</div></footer>
+  <footer><div class="wrap">RayPeelDepth · AAAI 2027</div></footer>
 </body>
 </html>
